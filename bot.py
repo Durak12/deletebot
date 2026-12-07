@@ -28,6 +28,7 @@ async def download_file(file_id: str):
 
 @dp.business_message()
 async def on_business_message(message: Message):
+    logging.info(f"Media check: photo={bool(message.photo)} video={bool(message.video)} video_note={bool(message.video_note)} voice={bool(message.voice)}")
     logging.info(f"Got business message {message.message_id}")
     if not message.business_connection_id:
         return
